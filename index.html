@@ -7,6 +7,18 @@
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+    <style>
+        .experience-list { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; text-align: left; }
+        .experience-item { display: flex; align-items: flex-start; gap: 24px; }
+        .experience-item p { text-align: left; }
+        .experience-item img { width: 120px; height: 120px; flex-shrink: 0; object-fit: cover; border-radius: 12px; margin-top: 2px; }
+        .experience-item h3 { margin: 0 0 4px; font-size: 20px; }
+        .experience-item img.logo-contain { object-fit: contain; background: #fff; border: 1px solid #ddd; padding: 6px; }
+        .experience-item .company { margin: 0; color: #555; font-size: 16px; }
+        .experience-item .dates { margin: 2px 0 0; color: #888; font-size: 14px; }
+        .experience-item .summary { margin: 8px 0 0; color: #555; font-size: 15px; line-height: 1.6; }
+        @media (max-width: 480px) { .experience-item { align-items: flex-start; gap: 16px; } .experience-item img { width: 56px; height: 56px; } }
+    </style>
 </head>
 <body class="is-preload">
 
@@ -16,7 +28,7 @@
         <!-- Intro -->
         <div id="intro">
             <h1>Abdulrahman Odejayi</h1>
-            <p style="font-size: 26px;">Hi, Welcome to my Software Engineering Portfolio!</p>
+            <p style="font-size: 26px;">Software Developer · AI &amp; Machine Learning</p>
             <ul class="actions">
                 <li><a href="#about" class="button icon solid solo fa-arrow-down scrolly">View Projects</a></li>
             </ul>
@@ -31,6 +43,7 @@
         <nav id="nav">
             <ul class="links">
                 <li class="active"><a href="#about">About Me</a></li>
+				<li><a href="#experience">Experience</a></li>
 				<li><a href="#projects">Projects</a></li>
 				<li><a href="files/Resume- AbdulrahmanOdejayiP.pdf" target="_blank">Resume</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -48,23 +61,71 @@
 			<section id="about" style="text-align: center; padding: 50px 20px;">
 				<h2>About Me</h2>
 				<p style="color: #555; max-width: 1100px; margin: 0 auto; font-size: 20px; line-height: 1.8; text-align: left;">
-					Hi! I’m Abdulrahman Odejayi, a driven and dedicated software developer based in Ottawa, Ontario. <br> <br>I am currently pursuing a Bachelor of Computer Science (Honours) with a minor in Business Entrepreneurship at Carleton University.
+					Hi! I’m Abdulrahman Odejayi, a software developer and Computer Science (Honours) student at Carleton University. I specialize in AI and Machine Learning, with a minor in Business Entrepreneurship.
 					<br><br>
-					My specialization is in AI and Machine Learning, and I am eager to deepen my expertise in the field through real-world applications and innovative projects.
+					I’m currently a 5G Software Developer Co-op at Ericsson, working on performance-critical C++ systems. Before that, I built AI agents and LLM pipelines at Ross Video.
+					<br><br>
+					I enjoy building reliable software and practical AI tools that solve real problems, from low-level systems to full-stack applications. Outside of coding, I love gaming, chess, and photography, and I follow soccer and MMA.
 				</p>
 			</section>
-			
-			
-			
+
+			<!-- Experience Section -->
+			<section id="experience" style="text-align: center; padding: 20px 20px 60px;">
+				<h2>Experience</h2>
+				<div class="experience-list">
+					<div class="experience-item">
+						<img src="images/ericsson.jpg" alt="Ericsson logo" />
+						<div>
+							<h3>5G Software Developer Co-op</h3>
+							<p class="company">Ericsson · Ottawa, ON</p>
+							<p class="dates">May 2026 – Present</p>
+							<p class="summary">Developing real-time 5G software in C++, focused on improving the performance, scalability, and reliability of a latency-critical service.</p>
+						</div>
+					</div>
+					<div class="experience-item">
+						<img src="images/rossvideo.png" alt="Ross Video logo" />
+						<div>
+							<h3>AI Software Developer Co-op</h3>
+							<p class="company">Ross Video · Ottawa, ON</p>
+							<p class="dates">Jan 2026 – Apr 2026</p>
+							<p class="summary">Built AI agents and LLM-powered tools in Python to automate live-production workflows and guide product decisions.</p>
+						</div>
+					</div>
+					<div class="experience-item">
+						<img src="images/carleton-logo.png" alt="Carleton University logo" class="logo-contain" />
+						<div>
+							<h3>Residence Fellow</h3>
+							<p class="company">Carleton University · Ottawa, ON</p>
+							<p class="dates">Aug 2026 – Present</p>
+							<p class="summary">Supporting students living in residence: building floor community through events, holding one-on-one check-ins, and connecting residents with campus resources.</p>
+						</div>
+					</div>
+				</div>
+			</section>
 
             <!-- Projects Section -->
-            <section id="projects" class="posts">
+            <section id="projects" style="text-align: center; padding: 20px 20px 0;">
+                <h2>Projects</h2>
+            </section>
+            <section class="posts" style="border-top: 0;">
                 <article>
                     <header>
-                        <h2>ResuBoost – AI Resume Critique Tool</h2>
+                        <h2>CI Triage Agent</h2>
+                    </header>
+                    <img src="images/ci-triage-agent.png" alt="CI Triage Bot comment diagnosing a failed CI run on a pull request" class="image fit"/>
+                    <p style="color: #555; font-size: 15px;">GitHub App that automatically diagnoses failed CI runs. When tests fail on a pull request, it reads the failure log, uses Claude to find the root cause, and comments the suggested fix on the PR. Built with Python, FastAPI, and the Anthropic API; deployed on Render.</p>
+                    <ul class="actions special">
+                        <li><a href="https://github.com/abdxlll/ci-triage-demo/pull/1" class="button">Live Example</a></li>
+                        <li><a href="https://github.com/abdxlll/ci-triage-agent" class="button">GitHub</a></li>
+                    </ul>
+                </article>
+
+                <article>
+                    <header>
+                        <h2>ResuBoost</h2>
                     </header>
                     <img src="images/resuboost.png" alt="Project One Screenshot" class="image fit"/>
-                    <p style="color: #555; font-size: 15px;">AI-powered resume assistant that helps users improve and optimize their resumes using smart suggestions. Built with React, Express, Node.js, and OpenAI GPT-4o.  Deployed with Vercel (frontend) and Render (backend).</p>
+                    <p style="color: #555; font-size: 15px;">AI resume reviewer: paste a resume and Claude suggests improvements to clarity, impact, wording, and missing sections, which you can download as a PDF. Built with React, Express, and Node.js; deployed with Vercel (frontend) and Render (backend).</p>
                     <ul class="actions special">
 						<li><a href="https://resu-boost.vercel.app/" class="button">Live Demo</a></li>
 						<li><a href="https://github.com/abdxlll/resuBoost" class="button">GitHub</a></li>
@@ -73,19 +134,19 @@
 
                 <article>
                     <header>
-                        <h2>PricePredict - Real Estate ML Estimator</h2>
+                        <h2>PricePredict</h2>
                     </header>
                     <img src="images/house.png" alt="Project Two Screenshot" class="image fit"/>
 					<p style="color: #555; font-size: 15px;">Machine learning web application that predicts house prices based on features like bedrooms, bathrooms, and location. Built with Python, scikit-learn, and Streamlit, featuring interactive inputs and visualizations. Deployed using Streamlit Community Cloud.</p>
                     <ul class="actions special">
 						<li><a href="https://house-price-prediction-abdulrahmanodejayip.streamlit.app/" class="button">Live Demo</a></li>
-                        
+
 						<li><a href="https://github.com/abdxlll/house-price-prediction" class="button">GitHub</a></li>
                     </ul>
                 </article>
 				<article>
                     <header>
-                        <h2>SmartSearch – Java Search Engine</h2>
+                        <h2>SmartSearch</h2>
                     </header>
                     <img src="images/gui.png" alt="Project Three Screenshot" class="image fit"/>
 					<p style="color: #555; font-size: 15px;">A modular Java search engine with TF-IDF scoring, cosine similarity ranking, and optional PageRank boosting. Features a clean JavaFX GUI for intuitive searching and result display.</p>
@@ -93,18 +154,7 @@
 						<li><a href="https://github.com/abdxlll/Java-search-engine" class="button">GitHub</a></li>
                     </ul>
                 </article>
-                <article>
-                    <header>
-                        <h2>Portfolio Website</h2>
-                    </header>
-                    <img src="images/portfolio.png" alt="Project Four Screenshot" class="image fit"/>
-					<p style="color: #555; font-size: 15px;">Built using HTML, CSS, and JavaScript, and deployed on GitHub Pages to showcase my projects and resume in a simple, accessible format.</p>
-                    <ul class="actions special">
-                        <li><a href="https://abdxlll.github.io/abdulrahmanodejayi-portfolio/" class="button">Live Demo</a></li>
-						<li><a href="https://github.com/abdxlll/abdulrahmanodejayi-portfolio" class="button">GitHub</a></li>
-                    </ul>
-                </article>
-				
+
 
                 <!-- Add more projects as needed -->
             </section>
@@ -137,7 +187,7 @@
 
         <!-- Copyright -->
         <div id="copyright">
-            <ul><li>&copy; Abdulrahman Odejayi 2025</li></ul>
+            <ul><li>&copy; Abdulrahman Odejayi 2026</li></ul>
         </div>
 
     </div>
